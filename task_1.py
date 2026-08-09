@@ -35,19 +35,12 @@ if __name__ == "__main__":
 
     # Поки користувач не вийде з програми
     while True:
-        print("\n1 - Створити заявку")
-        print("2 - Обробити заявку")
-        print("3 - Вийти")
-        choice = input("Виберіть дію: ")
-
-        if choice == "1":
-            # Виконуємо generate_request() для створення нових заявок
-            request_id = generate_request(queue, request_id)
-        elif choice == "2":
-            # Виконуємо process_request() для обробки заявок
-            process_request(queue)
-        elif choice == "3":
+        cmd = input("\nEnter — продовжити, q — вийти: ")
+        if cmd.lower() == "q":
             print("До побачення!")
             break
-        else:
-            print("Невірний вибір!")
+
+        # Виконуємо generate_request() для створення нових заявок
+        request_id = generate_request(queue, request_id)
+        # Виконуємо process_request() для обробки заявок
+        process_request(queue)
